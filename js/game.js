@@ -620,6 +620,7 @@
       '<li>Feed <strong style="color:var(--text)">healthy food</strong> and use <strong style="color:var(--text)">workout passes</strong> to raise fitness (Toned, then Athletic).</li>' +
       '<li>Feed <strong style="color:var(--text)">junk food</strong> to raise weight. Each fat stage starts at about +15% over the last threshold (top-heavy characters use their own hand-tuned weights, with bigger jumps in later stages).</li>' +
       '<li>If she is heavy enough for a fat stage, that sprite takes priority even if fitness is high. Workouts and salads can bring weight back down.</li>' +
+      '<li>Open the <strong style="color:var(--text)">City</strong> map to take a character to the mall, beach, gym, park, cafés, and more. Bring a companion for duo scenes.</li>' +
       '<li><strong style="color:var(--text)">Reroll tokens</strong> let you reroll a pull before you keep it. Duplicates of a character you already own pay ' + CFG.DUPLICATE_PAYOUT + ' coins.</li>' +
       '</ul>' +
       '<div class="btn-row"><button class="btn btn-gold" id="modal-close" type="button">Got it</button></div>' +
