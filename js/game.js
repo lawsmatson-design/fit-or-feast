@@ -73,6 +73,7 @@
     if (name === "inventory") renderInventory();
     if (name === "collection") renderCollection();
     if (name === "character") renderCharacter();
+    if (name === "city") renderCity();
   }
 
   function renderHome() {
@@ -653,6 +654,270 @@
     );
   }
 
+
+  /* ================= City map ================= */
+  var City = window.CityEngine;
+  var LOCS = window.GAME_LOCATIONS || [];
+  var SCENES = window.GAME_INTERACTIONS || [];
+
+  function cityCtx() {
+    return { Engine: Engine, characters: CHARS, locations: LOCS, interactions: SCENES, config: CFG, rng: Math.random };
+  }
+
+  function locById(id) {
+    for (var i = 0; i < LOCS.length; i++) if (LOCS[i].id === id) return LOCS[i];
+    return null;
+  }
+
+  function cityParty() {
+    var c = City.ensureCity(state);
+    var ids = ownedIds();
+    if (!c.charId || ids.indexOf(c.charId) < 0) c.charId = ids[0] || null;
+    if (c.companionId && (ids.indexOf(c.companionId) < 0 || c.companionId === c.charId)) c.companionId = null;
+    return c;
+  }
+
+  function portraitChip(id, label, slot) {
+    if (!id) {
+      return '<button type="button" class="party-chip empty-chip" data-slot="' + slot + '"><span class="pc-plus">+</span><span class="pc-meta"><small>' + label + '</small><strong>Add companion</strong></span></button>';
+    }
+    var ch = charById(id);
+    var st = Engine.resolveStage(state.owned[id], ch, CFG);
+    return '<button type="button" class="party-chip" data-slot="' + slot + '"><img class="' + artClass(ch).trim() + '" src="' + ch.images[st.key] + '" alt="">' +
+      '<span class="pc-meta"><small>' + label + '</small><strong>' + escapeHtml(ch.shortName) + '</strong><em>' + escapeHtml(st.label) + ' · ' + state.owned[id].weight.toFixed(1) + ' kg</em></span></button>';
+  }
+
+  function cityMapSvg() {
+    return '<svg class="city-svg" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true">' +
+      '<defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8fa8"/><stop offset="1" stop-color="#1d5d78"/></linearGradient></defs>' +
+      '<rect x="0" y="0" width="100" height="110" fill="#3b2a36"/>' +
+      '<path d="M0 0 H100 V64 C90 70 84 74 76 80 C70 86 66 94 64 110 H0 Z" fill="#4a3442"/>' +
+      '<path d="M100 64 C90 70 84 74 76 80 C70 86 66 94 64 110 H100 Z" fill="#e9cf98"/>' +
+      '<path d="M100 74 C93 79 88 84 84 90 C80 96 78 102 77 110 H100 Z" fill="url(#sea)"/>' +
+      '<path d="M100 80 C94 84 90 88 87 94" stroke="#bfe9f2" stroke-width="0.6" fill="none" opacity="0.7"/>' +
+      '<path d="M100 88 C96 92 93 96 91 102" stroke="#bfe9f2" stroke-width="0.6" fill="none" opacity="0.6"/>' +
+      '<ellipse cx="48" cy="54" rx="17" ry="12" fill="#3f7a46"/>' +
+      '<ellipse cx="53" cy="57" rx="5" ry="3" fill="#4fa0bf"/>' +
+      '<circle cx="40" cy="50" r="2.4" fill="#2f6337"/><circle cx="44" cy="61" r="2" fill="#2f6337"/><circle cx="58" cy="48" r="2.2" fill="#2f6337"/>' +
+      '<g stroke="#6b5260" stroke-width="3.4" fill="none" stroke-linecap="round">' +
+      '<path d="M4 34 H96"/><path d="M4 70 H70"/><path d="M34 4 V104"/><path d="M66 4 V76"/><path d="M34 70 C40 84 46 92 58 98"/></g>' +
+      '<g stroke="#f0c36a" stroke-width="0.4" stroke-dasharray="1.6 1.6" fill="none" opacity="0.55">' +
+      '<path d="M4 34 H96"/><path d="M4 70 H70"/><path d="M34 4 V104"/><path d="M66 4 V76"/></g>' +
+      '<g fill="#5b4152">' +
+      '<rect x="8" y="8" width="8" height="6" rx="1"/><rect x="40" y="8" width="20" height="9" rx="1.5"/><rect x="72" y="10" width="7" height="12" rx="1"/><rect x="83" y="12" width="9" height="8" rx="1"/>' +
+      '<rect x="8" y="42" width="9" height="9" rx="1"/><rect x="72" y="46" width="12" height="6" rx="1"/><rect x="86" y="40" width="7" height="8" rx="1"/>' +
+      '<rect x="8" y="76" width="10" height="5" rx="1"/><rect x="42" y="76" width="10" height="7" rx="1"/></g>' +
+      '</svg>';
+  }
+
+  function renderCity() {
+    var host = $("city-root");
+    if (!host) return;
+    var ids = ownedIds();
+    var c = cityParty();
+    var html = '<div class="party-row">' + portraitChip(c.charId, "Taking", "main") + portraitChip(c.companionId, "Companion", "companion") + '</div>';
+    if (ids.length < 2) html += '<p class="city-hint">Pull more characters to bring a companion and unlock duo scenes.</p>';
+    else html += '<p class="city-hint">Bring a companion to unlock duo scenes at each location.</p>';
+    html += '<div class="city-map">' + cityMapSvg();
+    LOCS.forEach(function (loc) {
+      var visits = (state.city.visits && state.city.visits[loc.id]) || 0;
+      html += '<button type="button" class="map-pin" data-loc="' + loc.id + '" style="left:' + loc.x + '%;top:' + (loc.y / 110 * 100) + '%;--pin:' + loc.color + '">' +
+        '<span class="pin-ico">' + loc.emoji + '</span><span class="pin-name">' + escapeHtml(loc.name) + '</span>' +
+        (visits ? '<span class="pin-visits">' + visits + '</span>' : '') + '</button>';
+    });
+    html += '</div>';
+    host.innerHTML = html;
+    host.querySelectorAll("[data-slot]").forEach(function (btn) {
+      btn.addEventListener("click", function () { pickPartyMember(btn.getAttribute("data-slot")); });
+    });
+    host.querySelectorAll("[data-loc]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!cityParty().charId) { toast("Pull a character first."); return; }
+        City.visit(state, btn.getAttribute("data-loc"));
+        persist();
+        openLocation(btn.getAttribute("data-loc"));
+      });
+    });
+  }
+
+  function pickPartyMember(slot) {
+    var c = cityParty();
+    var ids = ownedIds().filter(function (id) { return slot === "main" || id !== c.charId; });
+    if (!ids.length) { toast(slot === "main" ? "Pull a character first." : "You need a second character for a companion."); return; }
+    var html = '<h2 id="modal-title">' + (slot === "main" ? "Who are you taking?" : "Bring a companion") + '</h2><div class="picker-list">';
+    if (slot === "companion") html += '<button type="button" data-pick=""><span class="pc-plus">✕</span><span><strong>Go solo</strong></span></button>';
+    ids.forEach(function (id) {
+      var ch = charById(id);
+      var st = Engine.resolveStage(state.owned[id], ch, CFG);
+      html += '<button type="button" data-pick="' + id + '"><img class="' + artClass(ch).trim() + '" src="' + ch.images[st.key] + '" alt="">' +
+        '<span><strong>' + escapeHtml(ch.name) + '</strong><br><small>' + escapeHtml(st.label) + ' · ' + escapeHtml(ch.bodyType || "") + '</small></span></button>';
+    });
+    html += '</div><button class="btn btn-ghost" id="modal-close" type="button">Cancel</button>';
+    openModal(html, function (root) {
+      root.querySelectorAll("[data-pick]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-pick") || null;
+          if (slot === "main") {
+            if (id === c.companionId) c.companionId = c.charId;
+            c.charId = id;
+          } else {
+            c.companionId = id;
+          }
+          persist();
+          closeModal();
+          renderCity();
+        });
+      });
+    });
+  }
+
+  function deltaText(w, f, cost, earn) {
+    var bits = [];
+    if (cost) bits.push("🪙 " + cost);
+    else bits.push("Free");
+    if (w) bits.push((w > 0 ? "+" : "") + w + " kg");
+    if (f) bits.push((f > 0 ? "+" : "") + f + " fit");
+    if (earn) bits.push("wins " + earn);
+    return bits.join(" · ");
+  }
+
+  function openLocation(locId) {
+    var loc = locById(locId);
+    var c = cityParty();
+    if (!loc || !c.charId) return;
+    var ch = charById(c.charId);
+    var html = '<div class="loc-head" style="--pin:' + loc.color + '"><span class="loc-ico">' + loc.emoji + '</span><div><h2 id="modal-title">' + escapeHtml(loc.name) + '</h2><p class="lede">' + escapeHtml(loc.blurb) + '</p></div></div>';
+    html += '<h3 class="loc-sub">' + escapeHtml(ch.shortName) + "'s activities</h3><div class=\"act-list\">";
+    loc.activities.forEach(function (a) {
+      var poor = state.coins < (a.cost || 0);
+      var extra = a.grants ? " · +items" : a.wardrobe ? " · new outfit" : "";
+      html += '<button type="button" class="act-btn' + (poor ? " poor" : "") + '" data-act="' + a.id + '"><span class="emoji">' + a.emoji + '</span><span class="info"><strong>' + escapeHtml(a.name) + '</strong><small>' + deltaText(a.weightDelta, a.fitnessDelta, a.cost, a.earn) + extra + '</small></span></button>';
+    });
+    html += '</div>';
+    if (c.companionId) {
+      var comp = charById(c.companionId);
+      var scenes = City.availableScenes(state, loc.id, c.charId, c.companionId, cityCtx());
+      html += '<h3 class="loc-sub">With ' + escapeHtml(comp.shortName) + '</h3>';
+      if (!scenes.length) {
+        html += '<p class="city-hint">No duo scenes here for this pair right now. Try another location, or change their stages.</p>';
+      } else {
+        html += '<div class="act-list">';
+        scenes.forEach(function (s) {
+          var sc = s.scene;
+          var e = (sc.effects && (sc.effects.both || sc.effects.A)) || {};
+          html += '<button type="button" class="act-btn duo' + (state.coins < (sc.cost || 0) ? " poor" : "") + '" data-scene="' + sc.id + '"><span class="emoji">' + (sc.emoji || "💬") + '</span><span class="info"><strong>' + (sc.pair ? "★ " : "") + escapeHtml(sc.title) + '</strong><small>' + deltaText(e.w, e.f, sc.cost, sc.earn) + (sc.pair ? " · special pair" : "") + '</small></span></button>';
+        });
+        html += '</div>';
+      }
+    }
+    html += '<div class="btn-row"><button class="btn btn-ghost" id="modal-close" type="button">Back to map</button></div>';
+    openModal(html, function (root) {
+      root.querySelectorAll("[data-act]").forEach(function (btn) {
+        btn.addEventListener("click", function () { doActivity(loc.id, btn.getAttribute("data-act")); });
+      });
+      root.querySelectorAll("[data-scene]").forEach(function (btn) {
+        btn.addEventListener("click", function () { doScene(loc.id, btn.getAttribute("data-scene")); });
+      });
+    });
+  }
+
+  function stageToasts(changes) {
+    changes.forEach(function (chg) {
+      if (chg.before.key !== chg.after.key) {
+        var ch = charById(chg.id);
+        toast(ch.shortName + " is now " + chg.after.label + "!");
+      }
+    });
+  }
+
+  function doActivity(locId, actId) {
+    var c = cityParty();
+    var res = City.performActivity(state, { charId: c.charId, locationId: locId, activityId: actId }, cityCtx());
+    if (!res.ok) {
+      toast(res.reason === "coins" ? "Not enough coins (need " + res.need + ")." : "Can't do that right now.");
+      return;
+    }
+    persist();
+    refreshHeader();
+    var ch = charById(c.charId);
+    var loc = locById(locId);
+    var act = null;
+    loc.activities.forEach(function (a) { if (a.id === actId) act = a; });
+    var summary = [];
+    if (res.cost) summary.push("−" + res.cost + " coins");
+    if (res.earned) summary.push("+" + res.earned + " coins");
+    if (act.weightDelta) summary.push((act.weightDelta > 0 ? "+" : "") + act.weightDelta + " kg");
+    if (act.fitnessDelta) summary.push((act.fitnessDelta > 0 ? "+" : "") + act.fitnessDelta + " fitness");
+    res.granted.forEach(function (g) { var it = itemById(g.itemId); if (it) summary.push("+" + g.count + " " + it.emoji + " " + it.name); });
+    if (act.wardrobe) summary.push("Outfits bought: " + (state.city.wardrobe[c.charId] || []).length);
+    var html = '<div class="scene-stage"><img class="' + artClass(ch).trim() + '" src="' + ch.images[res.after.key] + '" alt=""></div>' +
+      '<div class="vn-dialogue scene-box"><div class="who">' + escapeHtml(ch.name) + ' · ' + escapeHtml(act.emoji + " " + act.name) + '</div><p>' + escapeHtml(res.line) + '</p></div>' +
+      '<p class="scene-sum">' + escapeHtml(summary.join(" · ")) + ' · now ' + state.owned[c.charId].weight.toFixed(1) + ' kg (' + escapeHtml(res.after.label) + ')</p>' +
+      '<div class="btn-row"><button class="btn btn-gold" id="btn-again" type="button">Again</button><button class="btn btn-ghost" id="btn-loc" type="button">' + escapeHtml(loc.name) + '</button></div>';
+    openModal(html, function (root) {
+      root.querySelector("#btn-again").addEventListener("click", function () { doActivity(locId, actId); });
+      root.querySelector("#btn-loc").addEventListener("click", function () { openLocation(locId); });
+    });
+    stageToasts([{ id: c.charId, before: res.before, after: res.after }]);
+    if (activeScreen === "city") renderCity();
+  }
+
+  function doScene(locId, sceneId) {
+    var c = cityParty();
+    var res = City.performInteraction(state, { locationId: locId, sceneId: sceneId, ids: [c.charId, c.companionId] }, cityCtx());
+    if (!res.ok) {
+      toast(res.reason === "coins" ? "Not enough coins (need " + res.need + ")." : "That scene isn't available.");
+      return;
+    }
+    persist();
+    refreshHeader();
+    var a = charById(res.order[0]);
+    var b = charById(res.order[1]);
+    var aKey = res.changes[0].after.key;
+    var bKey = res.changes[1].after.key;
+    var idx = 0;
+    var loc = locById(locId);
+    var html = '<h2 id="modal-title" class="scene-title">' + escapeHtml((res.scene.emoji || "") + " " + res.scene.title) + '</h2>' +
+      '<div class="scene-stage duo"><img id="duo-a" class="' + artClass(a).trim() + '" src="' + a.images[aKey] + '" alt=""><img id="duo-b" class="' + artClass(b).trim() + '" src="' + b.images[bKey] + '" alt=""></div>' +
+      '<div class="vn-dialogue scene-box" id="scene-box"><div class="who" id="scene-who"></div><p id="scene-line"></p></div>' +
+      '<p class="scene-sum" id="scene-sum"></p>' +
+      '<div class="btn-row"><button class="btn btn-gold" id="btn-next" type="button">Next ▸</button><button class="btn btn-ghost" id="btn-loc" type="button">' + escapeHtml(loc.name) + '</button></div>';
+    openModal(html, function (root) {
+      function show() {
+        var ln = res.lines[idx];
+        root.querySelector("#scene-who").textContent = ln.who === "N" ? "" : ln.name;
+        root.querySelector("#scene-line").textContent = ln.text;
+        root.querySelector("#scene-line").className = ln.who === "N" ? "narration" : "";
+        root.querySelector("#duo-a").classList.toggle("speaking", ln.who === "A");
+        root.querySelector("#duo-b").classList.toggle("speaking", ln.who === "B");
+        var last = idx >= res.lines.length - 1;
+        root.querySelector("#btn-next").textContent = last ? "Done" : "Next ▸";
+        if (last) {
+          var e = res.scene.effects || {};
+          var ea = e.A || e.both || {};
+          var eb = e.B || e.both || {};
+          var parts = [];
+          if (res.cost) parts.push("−" + res.cost + " coins");
+          if (res.earned) parts.push("+" + res.earned + " coins");
+          parts.push(a.shortName + " " + state.owned[a.id].weight.toFixed(1) + " kg" + (ea.f ? " (" + (ea.f > 0 ? "+" : "") + ea.f + " fit)" : ""));
+          parts.push(b.shortName + " " + state.owned[b.id].weight.toFixed(1) + " kg" + (eb.f ? " (" + (eb.f > 0 ? "+" : "") + eb.f + " fit)" : ""));
+          root.querySelector("#scene-sum").textContent = parts.join(" · ");
+        }
+      }
+      function next() {
+        if (idx >= res.lines.length - 1) { openLocation(locId); return; }
+        idx += 1;
+        show();
+      }
+      root.querySelector("#btn-next").addEventListener("click", next);
+      root.querySelector("#scene-box").addEventListener("click", next);
+      root.querySelector("#btn-loc").addEventListener("click", function () { openLocation(locId); });
+      show();
+    });
+    stageToasts(res.changes);
+    if (activeScreen === "city") renderCity();
+  }
+
   function escapeHtml(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -689,7 +954,7 @@
   }
 
   function init() {
-    if (!Engine || !Save || !CFG || !ITEMS || !CHARS) {
+    if (!Engine || !Save || !CFG || !ITEMS || !CHARS || !City) {
       document.body.innerHTML = "<p style='padding:2rem;font-family:sans-serif'>Failed to load game data.</p>";
       return;
     }
