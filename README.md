@@ -15,15 +15,15 @@ The roster has five original adult characters. Each has eight stages and a `body
 
 | Id | Name | Job | Rarity | bodyType | Art | Base weight |
 | --- | --- | --- | --- | --- | --- | --- |
-| mira | Mira Solenne | Gym receptionist | SSR | balanced | Pixel-art VN card | 60 kg |
-| june | June Hale | Bartender | SSR | top-heavy | Clean anime | 62 kg |
-| sable | Sable Reed | Librarian | SR | top-heavy | Clean anime | 58 kg |
-| noor | Noor El-Amin | Clinic nurse | SR | top-heavy | Clean anime | 61 kg |
-| tess | Tess Okada | Office analyst | SSR | top-heavy | Clean anime | 59 kg |
+| mira | Mira Solenne | Gym receptionist | SSR | overall | Pixel-art VN card | 60 kg |
+| june | June Hale | Bartender | SSR | overall | Clean anime | 62 kg |
+| sable | Sable Reed | Librarian | SR | overall | Clean anime | 58 kg |
+| noor | Noor El-Amin | Clinic nurse | SR | overall | Clean anime | 61 kg |
+| tess | Tess Okada | Office analyst | SSR | overall | Clean anime | 59 kg |
 
 You start with **Mira** already on your roster, **1000 coins**, a garden salad, a slice of chocolate cake, and one workout day pass. The other four are unlocked by pulling (the 4% character drop picks uniformly from the roster; duplicates pay coins).
 
-Top-heavy fat stages put added weight in the chest and upper body first, then the whole figure. Clothes stay fully on and closed.
+The original five are tagged `overall`: their fat stages spread added weight evenly over the whole figure (face, arms, chest, belly, hips, and thighs together) rather than favoring one area. Clothes stay fully on and closed.
 
 Contact sheets: `preview-stages.jpg` (Mira), `preview-june.jpg`, `preview-sable.jpg`, `preview-noor.jpg`, `preview-tess.jpg`.
 
@@ -143,7 +143,7 @@ Adding someone new should only take images plus one data entry. No engine change
 
 4. Reload `index.html`. The new character appears as a locked silhouette on the Roster until you pull them (the 4% character drop picks uniformly from everyone in `GAME_CHARACTERS`).
 
-Optional fields: `bodyType` (for grouping future sets, e.g. `"top-heavy"` or `"balanced"`), `artStyle` (`"pixel"` uses crisp nearest-neighbor scaling; `"anime"` uses smooth scaling), and `job` (shown on the character page).
+Optional fields: `bodyType` (for grouping future sets, e.g. `"overall"` or `"top-heavy"`), `artStyle` (`"pixel"` uses crisp nearest-neighbor scaling; `"anime"` uses smooth scaling), and `job` (shown on the character page).
 
 `data/characters.js` is a regular script that sets `window.GAME_CHARACTERS`, so it loads from `file://` with no server and no `fetch`. The same pattern is used for `data/items.js` and `data/config.js` if you want to add foods or tweak costs and odds.
 

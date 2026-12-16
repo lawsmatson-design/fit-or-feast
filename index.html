@@ -62,12 +62,18 @@
         <div class="roster-grid" id="roster-grid"></div>
       </section>
 
+      <section class="screen" id="screen-city" data-screen="city">
+        <h2 class="section">City Map</h2>
+        <p class="lede">Take someone out on the town. Tap a location to see what you can do there.</p>
+        <div id="city-root"></div>
+      </section>
+
       <section class="screen" id="screen-character" data-screen="character">
         <button class="back-link" id="btn-back-roster" type="button">← Back to roster</button>
         <div class="vn-stage" id="vn-stage">
           <img id="vn-portrait" alt="" />
           <div class="vn-nameplate" id="vn-nameplate"></div>
-          <div class="vn-dialogue">
+          <div class="vn-dialogue" id="vn-dialogue">
             <div class="who" id="vn-who"></div>
             <p id="vn-line"></p>
           </div>
@@ -93,6 +99,7 @@
     <nav class="app-nav" aria-label="Primary">
       <button type="button" data-nav="home" class="active"><span class="ico">🏠</span>Home</button>
       <button type="button" data-nav="inventory"><span class="ico">🎒</span>Items</button>
+      <button type="button" data-nav="city"><span class="ico">🗺️</span>City</button>
       <button type="button" data-nav="collection"><span class="ico">💗</span>Roster</button>
     </nav>
   </div>
@@ -105,7 +112,10 @@
   <script src="data/config.js"></script>
   <script src="data/items.js"></script>
   <script src="data/characters.js"></script>
+  <script src="data/locations.js"></script>
+  <script src="data/interactions.js"></script>
   <script src="js/engine.js"></script>
+  <script src="js/city.js"></script>
   <script src="js/save.js"></script>
   <script src="js/game.js"></script>
 </body>
