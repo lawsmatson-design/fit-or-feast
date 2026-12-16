@@ -314,5 +314,197 @@ window.GAME_CHARACTERS = [
         "The buttons held through Q4. That's more than I can say for the budget."
       ]
     }
+  },
+  {
+    id: "rika",
+    name: "Rika Vale",
+    shortName: "Rika",
+    rarity: "SR",
+    bodyType: "top-heavy",
+    artStyle: "anime",
+    job: "Café barista",
+    baseWeight: 56,
+    fatThresholds: [63, 72, 84, 102, 125],
+    bio: "A composed 27-year-old barista who remembers every regular's order and quietly taste-tests every new pastry. Rika knots her uniform blouse 'for airflow' and insists latte art is a contact sport. Her gains go straight to her chest first; the rest of her catches up much later.",
+    images: {
+      base: "assets/characters/rika/base.webp",
+      fit1: "assets/characters/rika/fit1.webp",
+      fit2: "assets/characters/rika/fit2.webp",
+      fat1: "assets/characters/rika/fat1.webp",
+      fat2: "assets/characters/rika/fat2.webp",
+      fat3: "assets/characters/rika/fat3.webp",
+      fat4: "assets/characters/rika/fat4.webp",
+      fat5: "assets/characters/rika/fat5.webp"
+    },
+    dialogue: {
+      base: [
+        "Oat latte, extra foam? I already started it. I know you.",
+        "Day-old croissants are a quality-control issue. Someone has to handle it.",
+        "I tie the blouse up because the café is warm. That's my story."
+      ],
+      fit1: [
+        "Carrying milk crates counts as strength training now. I've decided.",
+        "My arms finally look like they can pull a proper shot.",
+        "Look at that. A flat stomach and a perfect rosetta. Same morning."
+      ],
+      fit2: [
+        "I lifted the espresso machine to clean behind it. Alone.",
+        "The regulars keep asking if I compete. In what? Foam?",
+        "Strong coffee, strong barista. It's on brand."
+      ],
+      fat1: [
+        "The top buttons are… under pressure. Just the top ones. Interesting.",
+        "Everything else fits fine. It all went to one place, apparently.",
+        "I'm going to stop reaching over the counter quite so far."
+      ],
+      fat2: [
+        "The bow tie is resting on a shelf now. I didn't install a shelf.",
+        "Customers keep making eye contact with my name tag. It's at a new altitude.",
+        "My waist hasn't changed at all. Explain that, science."
+      ],
+      fat3: [
+        "Okay, the tummy has joined the party. It's soft. Don't poke it. …Fine, once.",
+        "The skirt's waistband and I are having a polite disagreement.",
+        "I can rest the tray on my chest now. That's efficient, not embarrassing."
+      ],
+      fat4: [
+        "Everything's soft now — arms, thighs, all of it. Still mostly up top, though.",
+        "I had to retie the blouse three knots looser. The knot is a suggestion now.",
+        "I sit on the tall stool behind the bar. The pastry case is within reach. Coincidence."
+      ],
+      fat5: [
+        "I'm a whole cozy situation. Bring a cinnamon roll and sit with me.",
+        "The blouse is technically still closed. Technically is doing a lot of work.",
+        "Leaning on the counter is my main workout. It counts. I said it counts."
+      ]
+    }
+  },
+  {
+    id: "dahlia",
+    name: "Dahlia Cruz",
+    shortName: "Dahlia",
+    rarity: "SSR",
+    bodyType: "top-heavy",
+    artStyle: "anime",
+    job: "Yoga instructor",
+    baseWeight: 60,
+    fatThresholds: [67.5, 77, 90, 109, 133],
+    bio: "A sunny 29-year-old yoga instructor who teaches four classes a day and celebrates each one with a smoothie bowl the size of a hubcap. Dahlia believes in balance, mindfulness, and brunch. Extra weight lands in her chest first, then softens her everywhere.",
+    images: {
+      base: "assets/characters/dahlia/base.webp",
+      fit1: "assets/characters/dahlia/fit1.webp",
+      fit2: "assets/characters/dahlia/fit2.webp",
+      fat1: "assets/characters/dahlia/fat1.webp",
+      fat2: "assets/characters/dahlia/fat2.webp",
+      fat3: "assets/characters/dahlia/fat3.webp",
+      fat4: "assets/characters/dahlia/fat4.webp",
+      fat5: "assets/characters/dahlia/fat5.webp"
+    },
+    dialogue: {
+      base: [
+        "Breathe in… and out. Now, what are we having for brunch?",
+        "Namaste! I brought a spare mat. And two muffins. Balance.",
+        "Sun salutations at six, pancakes at seven. That's the practice."
+      ],
+      fit1: [
+        "My plank time doubled. I'm thrilled and a little smug.",
+        "Look, abs! Okay, the outline of abs. They're shy.",
+        "I feel so light on the mat right now. Keep me on the greens."
+      ],
+      fit2: [
+        "I held a handstand for a full minute. Somebody film that!",
+        "My students asked for a harder class. Be careful what you wish for.",
+        "This much strength and I'm still zen. Mostly."
+      ],
+      fat1: [
+        "My sports top is fitting… snugger. Up top. Only up top.",
+        "Downward dog has a new obstacle. I'm adjusting my alignment.",
+        "My leggings fit exactly the same. My top did not get that memo."
+      ],
+      fat2: [
+        "I need a higher-support top. A much higher-support top.",
+        "Child's pose is a lot cozier now. I'm basically resting on pillows.",
+        "Students keep asking where I buy my sports bras. Somewhere new, as of today."
+      ],
+      fat3: [
+        "Okay, a little belly now too. It's soft and I'm accepting it mindfully.",
+        "The leggings' waistband rolls a bit when I sit cross-legged. Honest yoga.",
+        "My balance shifted forward. Literally. Tree pose is an adventure."
+      ],
+      fat4: [
+        "Gentle flow only today. Very gentle. Mostly the lying-down parts.",
+        "Thighs touching, tummy soft, chest still leading the way. Very grounded.",
+        "My mat is officially too narrow. I'm doubling up."
+      ],
+      fat5: [
+        "I've embraced restorative yoga. Mostly the snack portion of it.",
+        "Everything's soft and round and honestly? I feel very centered.",
+        "Breathe in… I can't quite fully breathe in. This top is brave."
+      ]
+    }
+  },
+  {
+    id: "ingrid",
+    name: "Ingrid Solberg",
+    shortName: "Ingrid",
+    rarity: "SR",
+    bodyType: "top-heavy",
+    artStyle: "anime",
+    job: "Beach lifeguard",
+    baseWeight: 64,
+    fatThresholds: [71.5, 81.5, 95, 115, 140],
+    bio: "A laid-back 31-year-old lifeguard who has saved forty-two swimmers and eaten an estimated four thousand fish tacos from the snack shack. Ingrid is calm, dry-humored, and impossible to rattle. Her gains start in her chest and spread to the rest of her later.",
+    images: {
+      base: "assets/characters/ingrid/base.webp",
+      fit1: "assets/characters/ingrid/fit1.webp",
+      fit2: "assets/characters/ingrid/fit2.webp",
+      fat1: "assets/characters/ingrid/fat1.webp",
+      fat2: "assets/characters/ingrid/fat2.webp",
+      fat3: "assets/characters/ingrid/fat3.webp",
+      fat4: "assets/characters/ingrid/fat4.webp",
+      fat5: "assets/characters/ingrid/fat5.webp"
+    },
+    dialogue: {
+      base: [
+        "Waves look good. Taco shack's open. Life is simple.",
+        "Sunscreen first, then snacks. That's the lifeguard oath.",
+        "Need a rescue? I mostly rescue leftover fries."
+      ],
+      fit1: [
+        "Swam the buoy line twice before lunch. Felt easy.",
+        "My shoulders are getting that swimmer look. I'll take it.",
+        "Fish taco, hold the tortilla? Who am I becoming."
+      ],
+      fit2: [
+        "I can sprint the whole beach with the float. Twice.",
+        "The junior guards call me 'the tank'. It's affectionate.",
+        "Strong enough to carry two swimmers. Or one cooler. Same weight."
+      ],
+      fat1: [
+        "The halter's tied tighter than usual. Just up top. Weird.",
+        "Nothing else changed. Just… the bikini top. Noted.",
+        "The whistle sits a little differently now. It's fine."
+      ],
+      fat2: [
+        "Ordered a bigger swim top. The surf shop guy didn't even blink.",
+        "The whistle rests on top of things now. Convenient, honestly.",
+        "Rest of me is the same. The front of me is a different story."
+      ],
+      fat3: [
+        "Got a little belly over the board shorts. Soft as wet sand.",
+        "Running down the beach has more… momentum now.",
+        "Taco shack gave me a frequent-customer card. It's laminated."
+      ],
+      fat4: [
+        "I'm a 'sit on the tower and watch' lifeguard now. Very vigilant. Very seated.",
+        "Thighs rub when I walk on hot sand. Learned that one the hard way.",
+        "Shorts drawstring is at maximum. Top's at maximum. I'm at maximum chill."
+      ],
+      fat5: [
+        "I float really well now. That's a lifeguard advantage. Write it down.",
+        "Soft everywhere, still top-heavy. Gravity and I have an arrangement.",
+        "Bring me a taco and an umbrella and I'll guard this beach forever."
+      ]
+    }
   }
 ];

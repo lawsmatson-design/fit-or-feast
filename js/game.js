@@ -617,7 +617,7 @@
       '<li><strong style="color:var(--text)">Pull</strong> costs ' + CFG.PULL_COST + ' coins. <strong style="color:var(--text)">10× Pull</strong> costs ' + CFG.PULL10_COST + ' coins (10% off). Odds: character ' + Math.round(CFG.ODDS.character*100) + '%, food ' + Math.round(CFG.ODDS.food*100) + '%, workout pass ' + Math.round(CFG.ODDS.workout*100) + '%, reroll token ' + Math.round(CFG.ODDS.reroll*100) + '%.</li>' +
       '<li><strong style="color:var(--text)">Go to Work</strong> earns ' + CFG.WORK_PAY + ' coins, with a ' + (CFG.WORK_COOLDOWN_MS/1000) + 's cooldown.</li>' +
       '<li>Feed <strong style="color:var(--text)">healthy food</strong> and use <strong style="color:var(--text)">workout passes</strong> to raise fitness (Toned, then Athletic).</li>' +
-      '<li>Feed <strong style="color:var(--text)">junk food</strong> to raise weight. Each fat stage starts at about +15% over the last threshold.</li>' +
+      '<li>Feed <strong style="color:var(--text)">junk food</strong> to raise weight. Each fat stage starts at about +15% over the last threshold (top-heavy characters use their own hand-tuned weights, with bigger jumps in later stages).</li>' +
       '<li>If she is heavy enough for a fat stage, that sprite takes priority even if fitness is high. Workouts and salads can bring weight back down.</li>' +
       '<li><strong style="color:var(--text)">Reroll tokens</strong> let you reroll a pull before you keep it. Duplicates of a character you already own pay ' + CFG.DUPLICATE_PAYOUT + ' coins.</li>' +
       '</ul>' +

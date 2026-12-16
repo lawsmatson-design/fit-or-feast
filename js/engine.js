@@ -130,10 +130,32 @@
     return t;
   }
 
+  /* Per-character override: charDef.fatThresholds (strictly increasing, one per fat stage,
+     all above baseWeight). Falls back to the compounding FAT_WEIGHT_MULT curve. */
+  function validThresholds(list, base, stages) {
+    if (!list || typeof list.length !== "number" || list.length !== stages) return false;
+    var prev = base;
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (typeof list[i] !== "number" || !(list[i] > prev)) return false;
+      prev = list[i];
+    }
+    return true;
+  }
+
+  function thresholdsFor(charDef, config) {
+    var c = cfg(config);
+    var base = charDef && charDef.baseWeight != null ? charDef.baseWeight : 60;
+    if (charDef && validThresholds(charDef.fatThresholds, base, c.FAT_STAGES)) {
+      return charDef.fatThresholds.slice();
+    }
+    return fatThresholds(base, c.FAT_STAGES, c.FAT_WEIGHT_MULT);
+  }
+
   function resolveStage(owned, charDef, config) {
     var c = cfg(config);
     var base = charDef && charDef.baseWeight != null ? charDef.baseWeight : 60;
-    var thresholds = fatThresholds(base, c.FAT_STAGES, c.FAT_WEIGHT_MULT);
+    var thresholds = thresholdsFor(charDef, config);
     var weight = owned && owned.weight != null ? owned.weight : base;
     var fitness = owned && owned.fitness != null ? owned.fitness : 0;
     var fatStage = 0;
@@ -251,6 +273,8 @@
     rollPull: rollPull,
     rollPulls: rollPulls,
     fatThresholds: fatThresholds,
+    thresholdsFor: thresholdsFor,
+    validThresholds: validThresholds,
     resolveStage: resolveStage,
     applyItem: applyItem,
     findItem: findItem,
