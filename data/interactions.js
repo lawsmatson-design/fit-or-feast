@@ -1,6 +1,6 @@
 /* Location interaction scenes between two owned characters.
    pair: [idA, idB] for a specific duo (either order); omit for any duo.
-   when: condition(s) the duo must meet (anyFat, bothFat, anyHeavy, anyFit, fitVsFat,
+   when: condition(s) the duo must meet (anyFat, bothFat, anyHeavy, anyFit, fitVsFat, aFitBFat,
          anyTopHeavy, topHeavyFat, bothTopHeavy). For generic scenes the game seats
          whoever fits the condition as A.
    effects: { both: { w, f } } or { A: {...}, B: {...} } (kg / fitness).
@@ -69,7 +69,7 @@ window.GAME_INTERACTIONS = [
     effects: { both: { w: -1.5, f: 5 } },
     lines: [["A", "Spot me? I'm going for a new record."], ["B", "Got you. Push!"], ["N", "The bar goes up. {A} whoops. {B} takes her turn next."]],
     extra: { anyFit: [["B", "Your arms are ridiculous now. Teach me your ways."]] } },
-  { id: "gym-rivalry", location: "gym", title: "Gym Rivalry", emoji: "🔥", when: "fitVsFat", cost: 60,
+  { id: "gym-rivalry", location: "gym", title: "Gym Rivalry", emoji: "🔥", when: "aFitBFat", cost: 60,
     effects: { A: { w: -1.0, f: 3 }, B: { w: -1.5, f: 4 } },
     lines: [["A", "Race you on the treadmills. Loser carries the gym bags."], ["B", "You're on — wait, you're the one with abs."], ["A", "And you're the one with snacks in her gym bag."], ["N", "{B} loses, laughing, everything jiggling, and gets cheered by the whole cardio row."]] },
   { id: "gym-smoothie-detour", location: "gym", title: "Smoothie Bar Detour", emoji: "🥤", when: "anyFat", cost: 70,

@@ -127,6 +127,7 @@
         case "anyHeavy": return a.tier === "heavy" || b.tier === "heavy";
         case "anyFit": return a.tier === "fit" || b.tier === "fit";
         case "fitVsFat": return (a.tier === "fit" && (b.tier === "soft" || b.tier === "heavy")) || (b.tier === "fit" && (a.tier === "soft" || a.tier === "heavy"));
+        case "aFitBFat": return a.tier === "fit" && (b.tier === "soft" || b.tier === "heavy");
         case "anyTopHeavy": return a.bodyType === "top-heavy" || b.bodyType === "top-heavy";
         case "topHeavyFat": return (a.bodyType === "top-heavy" && a.tier !== "base" && a.tier !== "fit") || (b.bodyType === "top-heavy" && b.tier !== "base" && b.tier !== "fit");
         case "bothTopHeavy": return a.bodyType === "top-heavy" && b.bodyType === "top-heavy";
